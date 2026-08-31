@@ -9,6 +9,8 @@ winner gained +2000 points instead of +1000. Not a display bug, and not one play
 award job ran twice for that event. All 97 participants hold two identical award records.
 Weeks 1-21 are clean.
 
+![codegraph-files-files-graph.png](https://github.com/0xabadbabe-ops/codegraph-files-files-graph.png)
+
 ## The short version
 
 - Week 22 (event 1696194, 97 entrants) was awarded twice. Two consecutive record batches,
@@ -59,7 +61,7 @@ production.
 
 - `start.gg/league/iron-fist-league-5` is an alias that resolves to this same league
   (id 896839). There is no separate IFL5 page.
-- Week 20's award batch was created *after* week 21's - that week got finalized late.
+- Week 20's award batch was created _after_ week 21's - that week got finalized late.
   So mid-season re-runs of the award job were already a thing before week 22 got one.
 - The league admin UI has no points configuration section at all (Details, Permissions,
   Publishing, Requests - that's it), and the league-level event-setup page answers
