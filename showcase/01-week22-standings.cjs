@@ -3,14 +3,12 @@
  * 01 - the starting point: what does week 22 actually look like on record?
  * Pulls the tournament's events and top standings, plus the league schedule.
  *
- * RUN:   node 01-week22-standings.cjs   (needs STARTGG_API_KEY, see ../.env.example)
- * EXPECT: event 1696194 "Tekken 8 Double Elimination Bracket", 97 entrants, COMPLETED,
- *         Stack (entrant 24545017) at placement 1. Then the full 22-event league schedule.
- * WHY:   before claiming any bug you write down what the system says happened.
- *        Placement 1 of 97 is the fact every later step builds on.
- *
- * Gotcha baked in below: the public docs point at /gql/aw/v2 which 400s on everything.
- * The endpoint that actually works is /gql/alpha.
+ * RUN:   node 01-week22-standings.cjs   (needs STARTGG_API_KEY, see
+ * ../.env.example) EXPECT: event 1696194 "Tekken 8 Double Elimination Bracket",
+ * 97 entrants, COMPLETED, Stack (entrant 24545017) at placement 1. Then the
+ * full 22-event league schedule. WHY:   before claiming any bug you write down
+ * what the system says happened. Placement 1 of 97 is the fact every later step
+ * builds on.
  */
 const fs = require("node:fs");
 const path = require("node:path");

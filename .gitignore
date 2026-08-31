@@ -2,3 +2,4 @@
 node_modules/
 # full export contains every player's user discriminator - share with support only
 data/standings-export-2026-08-31.csv
+DISCORD-POST.md

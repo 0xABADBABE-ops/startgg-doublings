@@ -23,9 +23,6 @@ Event 1696194, 97 entrants, COMPLETED. Stack (entrant 24545017) at placement 1. 
 22-event league schedule. Establishes the baseline fact; a bug claim without the recorded
 state is just a complaint.
 
-Gotcha: the documented endpoint `/gql/aw/v2` returns HTTP 400 for everything. The working
-developer endpoint is `/gql/alpha`.
-
 ### 02 - player-history.cjs - "where did the affected player place all season?"
 
 Stack: 16 weeks played, seven 1sts (W7, W10, W12, W13, W14, W16, W22), two 2nds, two 4ths,
@@ -81,12 +78,14 @@ exactly 97 apart** (Stack 3218363/3218460, Rostle 3218364/3218461, Rõnin 321836
 
 ### 10 - full-season-audit.cjs - "how far does it go?"
 
+the fix request small and safe.
 All 568 ranked players, 1648 award records, clustered by id proximity. Result: 22 weekly
 batches, weeks 1-21 clean (1 record per participant), and one merged cluster of 194 records
-for 97 players - week 22, doubled, in one line. This is the blast-radius proof that makes
-the fix request small and safe.
+for 97 players - week 22, doubled, in one line. Its live terminal chart pairs records with
+players for every batch, making the final 194-to-97 outlier visible immediately. This is the
+blast-radius proof that makes the fix request small and safe.
 
-Bonus forensic detail from the cluster mapping: week 20's award batch was created *after*
+Bonus forensic detail from the cluster mapping: week 20's award batch was created _after_
 week 21's (cluster 3215553-3215635 maps to W21, 3216703-3216769 maps to W20). Week 20 was
 finalized late that season - so mid-season re-runs of the award job were already a thing
 before week 22 got run twice.
@@ -94,26 +93,26 @@ before week 22 got run twice.
 ### 11 - default-formula-and-fix.cjs - "what should it have paid, and what now?"
 
 Reconstructs the default table from 242 players who have exactly one award record (their
-total *is* one cell of the table). 94 cells, zero conflicts:
+total _is_ one cell of the table). 94 cells, zero conflicts:
 
-| placement | 1 | 2 | 3 | 4 | 5-6 | 7-8 | 9-12 | 13-16 | 17-24 | 25-32 | 33-48 | 49-64 | 65-96 | 97-128 | default |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| points | 1000 | 600 | 400 | 250 | 150 | 100 | 80 | 70 | 60 | 50 | 40 | 30 | 20 | 10 | 0 |
+| placement | 1    | 2   | 3   | 4   | 5-6 | 7-8 | 9-12 | 13-16 | 17-24 | 25-32 | 33-48 | 49-64 | 65-96 | 97-128 | default |
+| --------- | ---- | --- | --- | --- | --- | --- | ---- | ----- | ----- | ----- | ----- | ----- | ----- | ------ | ------- |
+| points    | 1000 | 600 | 400 | 250 | 150 | 100 | 80   | 70    | 60    | 50    | 40    | 30    | 20    | 10     | 0       |
 
-Since confirmed as the **exact** table by the league owner. Entrant count changes nothing - a 105-player week and a 47-player week pay 1st the same
-1000. Sanity check: for every two-record player whose two weeks are known (73 players),
+Since confirmed as the **exact** table by the league owner. Entrant count changes nothing - a 105-player week and a 47-player week pay 1st the same 1000. Sanity check: for every two-record player whose two weeks are known (73 players),
 predicted total vs actual total matched **73/73 exactly**.
 
 Then it computes corrected week-22 standings by subtracting one duplicate award per player
-(all 97 identified, name-joined with 0 misses). Corrected top of the board:
+(all 97 identified, name-joined with 0 misses), plus a live distribution chart of the exact
+duplicate point values being removed. Corrected top of the board:
 
-| player | now | W22 award | corrected |
-|---|---|---|---|
-| INAGE \| Stack | 10320 | 1000 (1st) | **9320** - still #1 |
-| M.E.N \| Crescent | 2790 | 20 (65th) | 2770 |
-| Toxic DK \| Hvide300 | 2630 | 50 (25th) | 2580 |
-| PIVO \| Rostle | 2410 | 600 (2nd) | 1810 |
-| Rõnin | 1050 | 400 (3rd) | 650 |
+| player               | now   | W22 award  | corrected           |
+| -------------------- | ----- | ---------- | ------------------- |
+| INAGE \| Stack       | 10320 | 1000 (1st) | **9320** - still #1 |
+| M.E.N \| Crescent    | 2790  | 20 (65th)  | 2770                |
+| Toxic DK \| Hvide300 | 2630  | 50 (25th)  | 2580                |
+| PIVO \| Rostle       | 2410  | 600 (2nd)  | 1810                |
+| Rõnin                | 1050  | 400 (3rd)  | 650                 |
 
 ## Dead ends, so you don't have to repeat them
 

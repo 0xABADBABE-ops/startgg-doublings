@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 /*
- * 10 - the whole-season sweep. Fetch all 568 ranked players, pool all award record ids,
- *      cluster them by id proximity (weekly batches), and flag any batch where players
- *      hold more than one record.
+ * 10 - the whole-season sweep. Fetch all 568 ranked players, pool all award
+ * record ids, cluster them by id proximity (weekly batches), and flag any batch
+ * where players hold more than one record.
  *
  * RUN:   node 10-full-season-audit.cjs   (no key needed, ~30s)
  * EXPECT: 22 clusters. Weeks 1-21: cluster size == player count, no flags.
  *         The last cluster (3218363-3218556) holds 194 records for 97 players -
- *         every single week-22 participant holds exactly two. That is the whole bug,
- *         sized in one line.
- * WHY:   before asking support to touch anything, prove the blast radius. "One event
- *        double-awarded, everything else clean" is a five-minute fix. Anything broader
- *        would be a different conversation.
+ *         every single week-22 participant holds exactly two. That is the whole
+ * bug, sized in one line. WHY:   before asking support to touch anything, prove
+ * the blast radius. "One event double-awarded, everything else clean" is a
+ * five-minute fix. Anything broader would be a different conversation.
  */
 const https = require("node:https");
 
@@ -47,7 +46,13 @@ function gql(query, variables = {}) {
 	});
 }
 
-const GAP = 500; // ids within one batch are ~1-3 apart; a re-run batch sits ~97 away; weeks sit ~1000+ apart
+const GAP = 500; // ids within one batch are ~1-3 apart; a re-run batch sits
+// ~97 away; weeks sit ~1000+ apart
+
+function scaledBar(value, maximum, width = 40) {
+	const length = Math.max(1, Math.round((value / maximum) * width));
+	return "#".repeat(length);
+}
 
 async function main() {
 	const players = [];
@@ -95,6 +100,7 @@ async function main() {
 
 	console.log(`\nclusters (gap<=${GAP}):`);
 	console.log(`${"range".padEnd(28) + "records".padStart(8)}  players  suspicious`);
+	const clusterSummaries = [];
 	for (const c of clusters) {
 		const countMap = new Map();
 		for (const id of c)
@@ -103,6 +109,11 @@ async function main() {
 			}
 		const dupes = [...countMap.entries()].filter(([, n]) => n >= 2);
 		const flag = dupes.length > 0 ? `YES (${dupes.length} players with 2+ records)` : "";
+		clusterSummaries.push({
+			range: `${c[0]}-${c[c.length - 1]}`,
+			records: c.length,
+			players: countMap.size,
+		});
 		console.log(
 			`${c[0]}-${c[c.length - 1]}`.padEnd(28) +
 				String(c.length).padStart(8) +
@@ -114,6 +125,19 @@ async function main() {
 		if (dupes.length > 0 && dupes.length <= 12) {
 			for (const [name, n] of dupes.slice(0, 12)) console.log(`    ${name}: ${n} records`);
 		}
+	}
+
+	const maximumRecords = Math.max(...clusterSummaries.map((cluster) => cluster.records));
+	console.log("\n== RECORDS VS PLAYERS BY AWARD BATCH ==");
+	console.log("# records  + players  (each bar is scaled to the largest batch)");
+	for (const cluster of clusterSummaries) {
+		console.log(
+			`${cluster.range}  #${scaledBar(cluster.records, maximumRecords)} ${String(
+				cluster.records,
+			).padStart(3)}  +${scaledBar(cluster.players, maximumRecords)} ${String(
+				cluster.players,
+			).padStart(3)}`,
+		);
 	}
 }
 main().catch((e) => {

@@ -4,7 +4,8 @@
  *
  * RUN:   node 02-player-history.cjs   (needs STARTGG_API_KEY)
  * EXPECT: 16 weeks with a placement (seven 1sts), 6 weeks absent (W3, W4, W5,
- * W8, W11, W20). WHY:   the +2000 claim needs a baseline. Seven 1sts at a flat
+ * W8, W11, W20).
+ * WHY:   the +2000 claim needs a baseline. Seven 1sts at a flat
  * 1000 would be 7000 of his 10320 total - if week 22 paid once, his total
  * should sit at 9320. It doesn't.
  */

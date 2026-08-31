@@ -356,6 +356,21 @@ async function main() {
 			}`,
 		);
 	}
+	const awardCounts = new Map();
+	for (const correction of corrections) {
+		if (correction.award === null) continue;
+		awardCounts.set(correction.award, (awardCounts.get(correction.award) || 0) + 1);
+	}
+	const maximumAwardCount = Math.max(...awardCounts.values());
+	console.log("\n== DUPLICATE POINTS TO REMOVE ==");
+	console.log("award  players  distribution");
+	for (const [award, count] of [...awardCounts.entries()].sort((a, b) => b[0] - a[0])) {
+		console.log(
+			`${String(award).padStart(5)}  ${String(count).padStart(7)}  ${"#".repeat(
+				Math.max(1, Math.round((count / maximumAwardCount) * 40)),
+			)}`,
+		);
+	}
 
 	// ---- 8) sanity: predict totals of 2-record players
 	// --------------------------
