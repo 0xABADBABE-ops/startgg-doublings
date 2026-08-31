@@ -9,7 +9,7 @@ winner gained +2000 points instead of +1000. Not a display bug, and not one play
 award job ran twice for that event. All 97 participants hold two identical award records.
 Weeks 1-21 are clean.
 
-![codegraph-files-files-graph.png](https://github.com/0xabadbabe-ops/startgg-doublings/codegraph-files-files-graph.png)
+![codegraph-files-files-graph.png](https://github.com/0xABADBABE-ops/startgg-doublings/blob/master/codegraph-files-files-graph.png)
 
 ## The short version
 
